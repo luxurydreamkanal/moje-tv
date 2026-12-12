@@ -1,21 +1,21 @@
-#EXTM3U
-#EXTINF:-1 group-title="Dokumentárne",Investigation Discovery
+#EXTM3U x-tvg-url="https://raw.githubusercontent.com/luxurydreamkanal/moje-tv/main/epg.xml"
+#EXTINF:-1 tvg-id="Crime.and.Investigation.cz" group-title="Dokumentárne",Investigation Discovery
 http://88.212.7.14/live/id_hun/index.m3u8
-#EXTINF:-1 group-title="Movies",HBO (Czech Republic)
+#EXTINF:-1 tvg-id="HBO.cz" group-title="Movies",HBO (Czech Republic)
 http://88.212.15.50/live/test_hbo_hd_hevc/playlist.m3u8
-#EXTINF:-1 group-title="Movies",HBO 2 (Czech Republic)
+#EXTINF:-1 tvg-id="HBO2.cz" group-title="Movies",HBO 2 (Czech Republic)
 http://88.212.15.50/live/test_hbo2_hd_hevc/playlist.m3u8
-#EXTINF:-1 group-title="Movies",HBO 3 (Czech Republic)
+#EXTINF:-1 tvg-id="HBO3.cz" group-title="Movies",HBO 3 (Czech Republic)
 http://88.212.15.50/live/test_hbo3_hd_hevc/playlist.m3u8
-#EXTINF:-1 group-title="Movies",Warner TV (Czech Republic)
+#EXTINF:-1 tvg-id="WarnerTV.cz" group-title="Movies",Warner TV (Czech Republic)
 http://88.212.15.50/live/warner_tv/index.m3u8
-#EXTINF:-1 group-title="Ostatne",Cinemax
+#EXTINF:-1 tvg-id="CINEMAX.cz" group-title="Ostatne",Cinemax
 http://88.212.15.50/live/test_cinemax_hd_hevc/playlist.m3u8
-#EXTINF:-1 group-title="Ostatne",Cinemax 2
+#EXTINF:-1 tvg-id="CINEMAX2.cz" group-title="Ostatne",Cinemax 2
 http://88.212.15.50/live/test_cinemax2_hd_hevc/playlist.m3u8
-#EXTINF:-1 group-title="Voľné",Prima Max
+#EXTINF:-1 tvg-id="Prima.MAX.cz" group-title="Voľné",Prima Max
 http://88.212.15.50/live/test_prima_max_cz/playlist.m3u8
-#EXTINF:-1 group-title="Voľné",TV Nova
+#EXTINF:-1 tvg-id="Nova.cz" group-title="Voľné",TV Nova
 http://88.212.15.50/live/nova_avc_25p/playlist.m3u8
-#EXTINF:-1 group-title="Voľné",TV Prima
+#EXTINF:-1 tvg-id="Prima.cz" group-title="Voľné",TV Prima
 http://88.212.15.50/live/prima_avc_25p/playlist.m3u8
