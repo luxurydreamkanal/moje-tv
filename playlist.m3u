@@ -65,11 +65,11 @@ http://88.212.7.14/live/sport1_cz_avc_25p/playlist.m3u8
 http://88.212.15.50/live/test_sport_2/playlist.m3u8
 #EXTINF:-1 group-title="Sports",Sport2 HD
 http://88.212.7.14/live/sport2_cz_avc_25p/playlist.m3u8
-#EXTVLCOPT:http-referer=https://media.joj.sk
 #EXTINF:-1 group-title="Voľné",JOJ (SK)
+#EXTVLCOPT:http-referrer=https://media.joj.sk
 https://live.cdn.joj.sk/live/andromeda/joj-720.m3u8
-#EXTVLCOPT:http-referer=https://media.joj.sk
 #EXTINF:-1 group-title="Voľné",JOJ Cinema
+#EXTVLCOPT:http-referrer=https://media.joj.sk
 https://live.cdn.joj.sk/live/andromeda/cinema-720.m3u8
 #EXTINF:-1 group-title="Voľné",Markíza (SK)
 https://cdnsk003.panaccess.com/local/Markiza/index.m3u8
@@ -84,6 +84,6 @@ http://88.212.15.50/live/test_jednotka_25p/playlist.m3u8
 #EXTINF:-1 group-title="Voľné",STV2 (Dvojka)
 http://88.212.15.50/live/test_dvojka_25p/playlist.m3u8
 #EXTINF:-1 group-title="Voľné",TV Nova
-https://sktv.mxnticek.eu/new/stream.php?ch=Nova
+http://88.212.15.50/live/nova_avc_25p/playlist.m3u8
 #EXTINF:-1 group-title="Voľné",TV Prima
 http://88.212.15.50/live/prima_avc_25p/playlist.m3u8
