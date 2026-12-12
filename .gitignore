@@ -1,7 +1,9 @@
-data/
 *.db
 *.secret
 *.log
 __pycache__/
 *.pyc
 .pytest_cache/
+!data/iptv.db
+data/iptv.db
+!data/*
