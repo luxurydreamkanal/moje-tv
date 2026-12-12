@@ -1,0 +1,15 @@
+[Unit]
+Description=IPTV system (panel + harvest/heal loop)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/iptv-system
+ExecStart=/usr/bin/python3 -m src.cli loop
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+User=iptv
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,127 @@
+# ============================================================
+# IPTV SYSTÉM — VŠETKY KĽÚČE IBA TU. NULA HARDCODE V KÓDE.
+# ============================================================
+
+# Zdroje M3U zoznamov. Systém ich overuje cez HTTP pri každom
+# behu "harvest" (R2: objava, nie hardcode). Mŕtve zahodí.
+sources:
+  urls:
+    - https://iptv-org.github.io/iptv/countries/cz.m3u
+    - https://iptv-org.github.io/iptv/countries/sk.m3u
+    - https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cz.m3u
+    - https://raw.githubusercontent.com/iptv-org/iptv/master/streams/sk.m3u
+  # GitHub search queries na čerstvé zdroje (R2). Voliteľné.
+  github_queries:
+    - "cz iptv m3u"
+    - "sk iptv m3u"
+  github_token: ""          # voliteľný token, ušetrí rate limit
+  github_cache_ttl_sec: 3600
+
+# Kľúčové slová pre PLATENÉ kanály (R6). Kanál sa dostane do
+# zoznamu, ak jeho meno/nazvanie skupiny zodpovedá niektorému kľúču.
+paid_keywords:
+  - hbo
+  - filmbox
+  - csf
+  - cs film
+  - escap
+  - horror
+  - mystery
+  - premium
+  - cinema
+  - cinestar
+  - kino
+  - movie
+  - movies
+  - series
+  - serial
+  - sport
+  - šport
+  - arena
+  - nova sport
+  - joj šport
+  - josport
+  - golfe
+  - f1
+  - la liga
+  - premier league
+  - film
+  - kino
+  - drama
+  - comedy
+  - action
+  - romance
+  - family
+  - mininov
+  - horror
+  - sci fi
+  - top
+
+# Zadarmo bežiace kanály — VYHLADIŤ (R6). Upraviteľné na jednom riadku.
+free_keywords:
+  - čt
+  - ct1
+  - ct2
+  - ct3
+  - ct4
+  - stvr
+  - rtvs
+  - nova
+  - joj
+  - markíza
+  - markiza
+  - dajto
+  - rialto
+  - ocko
+  - iris
+  - teva
+  - m9
+  - axis
+  - retro
+  - detské
+  - detske
+  - kids
+  - child
+
+# Krajiny povolené (R5). Všetko ostatné von.
+country_codes: [cz, sk, cs]
+
+# Balíky, ktoré predávaš (bod 11). Účet vidí LEN svoj balík.
+bundles:
+  basic:
+    keywords: [premium, cinema, movie, film, series, drama, comedy, action]
+  sport:
+    keywords: [sport, šport, arena, golfe, f1, la liga, premier]
+  film:
+    keywords: [hbo, filmbox, cinema, kino, movie, film, series, horror, mystery, escap, drama]
+  all:
+    keywords: []   # prázdne = všetko, čo prejde filtrom
+
+# Probe testy (R3): von smie len HTTP 200/206.
+probe:
+  timeout_sec: 8
+  retries: 2
+  quarantine_sec: 3600
+  fail_limit: 3
+  workers: 8
+
+# Panel / server (bod 10).
+panel:
+  host: 0.0.0.0
+  port: 8090
+  secret_file: data/panel.secret
+  session_ttl_sec: 86400
+  max_connections_default: 2
+  default_days: 30
+
+# EPG (bod 2, epg.py). Zdroje XMLTV.
+epg:
+  urls:
+    - https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz
+  cache_ttl_sec: 43200
+  max_cache_mb: 200
+
+# Plán obnovovania (bod 2, schedule).
+schedule:
+  harvest_every_sec: 21600   # každých 6 hodín
+  heal_every_sec: 1800       # každých 30 min

@@ -1,0 +1,3 @@
+# Max 3 externé balíčky (R7). PyYAML je jedinečný —
+# interpretuje config.yaml, štandardná knižnica ho neponúka.
+PyYAML>=6.0

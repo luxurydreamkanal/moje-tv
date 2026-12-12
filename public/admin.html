@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--dim:#8b949e;--accent:#ff9500}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font:14px/1.5 ui-monospace,Consolas,monospace;padding:20px}
+  h1{color:var(--accent);margin-bottom:16px}
+  input,select,button{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:7px 9px;border-radius:6px;font:inherit;margin:3px}
+  button{cursor:pointer}button:hover{border-color:var(--accent)}
+  table{border-collapse:collapse;margin-top:12px;width:100%}
+  td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
+  th{color:var(--accent)}
+  #out{color:var(--dim);white-space:pre-wrap;margin-top:14px;background:var(--panel);padding:10px;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Admin panel</h1>
+<div>
+  <input id="token" type="password" placeholder="admin token">
+  <button id="load">Načítať stav</button>
+</div>
+<div id="stats"></div>
+<table id="tbl"></table>
+<h3 style="margin-top:20px">Pridať používateľa</h3>
+<div>
+  <input id="nu" placeholder="meno"><input id="np" placeholder="heslo">
+  <input id="nd" type="number" value="30" style="width:70px" title="dní">
+  <select id="nb"><option>all</option><option>basic</option><option>sport</option><option>film</option></select>
+  <button id="add">Pridať</button>
+</div>
+<div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);
+const T=()=>$('token').value.trim();
+async function api(path,params={}){
+  const q=new URLSearchParams({token:T(),...params});
+  const r=await fetch('/admin/api/'+path+'?'+q);
+  return {code:r.status,body:await r.json()};
+}
+async function load(){
+  const s=await api('status');
+  if(s.code!==200){$('out').textContent=JSON.stringify(s.body);return}
+  $('stats').textContent=`Kanály: ${JSON.stringify(s.body.channels)} | Prihlásených: ${s.body.online}`;
+  const u=await api('users');
+  $('tbl').innerHTML='<tr><th>meno</th><th>platnosť</th><th>balík</th><th>stav</th><th>akcie</th></tr>'+
+   (u.body.users||[]).map(x=>`<tr><td>${x.username}</td><td>${new Date(x.exp_date*1000).toLocaleDateString()}</td><td>${x.bundle}</td><td>${x.status}</td>
+    <td><button onclick="act('extend','${x.username}')">+30d</button><button onclick="act('revoke','${x.username}')">zrušiť</button></td></tr>`).join('');
+}
+async function act(a,name){await api(a,{name,days:30});load()}
+$('load').onclick=load;
+$('add').onclick=async()=>{
+  const r=await api('add_user',{name:$('nu').value,password:$('np').value,days:$('nd').value,bundle:$('nb').value});
+  $('out').textContent=JSON.stringify(r.body);load();
+};
+</script>
+</body>
+</html>
